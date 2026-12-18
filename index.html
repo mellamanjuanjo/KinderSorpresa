@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bolas Sorpresa</title>
+<meta name="claude:search" content="Juego de preguntas para amigos con forma de máquina de bolas de caramelos. Al pulsar cae una bola de colores que se abre y muestra una pregunta divertida para contar una anécdota personal en voz alta. Diseño alegre y colorido pensado para móvil; también conocido como juego de beber sin alcohol, juego de confesiones o party game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FFF1D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bolas Sorpresa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF1D6;--ink:#2B1B3D;--red:#FF4D5E;--red-d:#D93347;--yellow:#FFC93C;--teal:#2EC4B6;--pink:#FF6FB5;--blue:#4D9DE0;--orange:#FF8A3D;--purple:#8E6CEF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--cream);color:var(--ink);font-family:"Fredoka",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;overflow:hidden;background-image:radial-gradient(circle at 12% 18%,#FFE2A8 0 60px,transparent 61px),radial-gradient(circle at 92% 70%,#FFD0DC 0 90px,transparent 91px),radial-gradient(circle at 8% 88%,#C9F0EA 0 70px,transparent 71px)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{text-align:center;margin-top:4px}
+h1{margin:0;font-size:clamp(30px,8vw,44px);font-weight:700;letter-spacing:-.5px;line-height:1}
+h1 span{display:inline-block;transform:rotate(-3deg)}
+h1 span:nth-child(odd){color:var(--red)}h1 span:nth-child(even){color:var(--blue)}
+.sub{margin:6px 0 0;font-size:15px;font-weight:500;opacity:.7}
+</style>
+<header>
+  <h1 aria-label="Bolas Sorpresa"><span>B</span><span>o</span><span>l</span><span>a</span><span>s</span> <span>S</span><span>o</span><span>r</span><span>p</span><span>r</span><span>e</span><span>s</span><span>a</span></h1>
+  <p class="sub">Pulsa, lee en voz alta y cuéntanos tu historia</p>
+</header>
+
+<style>
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#machine{height:100%;max-height:58dvh;aspect-ratio:300/440;border:0;background:none;padding:0;filter:drop-shadow(0 14px 0 rgba(43,27,61,.12))}
+#machine svg{width:100%;height:100%;overflow:visible}
+#machine.spin svg{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-.8deg)}50%{transform:translate(2px,-1px) rotate(.6deg)}75%{transform:translate(-2px,0) rotate(-.4deg)}100%{transform:translate(0,0) rotate(0)}}
+#knob{transform-box:fill-box;transform-origin:center}
+#machine:not(.spin):not(:disabled) #hint-arrow{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+#balls circle{transition:transform .2s}
+#machine.spin #balls circle{animation:jig .25s ease-in-out infinite alternate}
+#machine.spin #balls circle:nth-child(3n){animation-delay:-.1s;animation-direction:alternate-reverse}
+@keyframes jig{from{transform:translateY(-7px)}to{transform:translateY(6px)}}
+#go{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 34px;font-size:22px;font-weight:700;box-shadow:0 6px 0 var(--red-d);transition:transform .08s,box-shadow .08s}
+#go:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--red-d)}
+#go:disabled{opacity:.6}
+</style>
+<main>
+  <button id="machine" aria-label="Máquina de bolas: pulsa para sacar una pregunta">
+    <svg viewBox="0 0 300 440" role="img" aria-hidden="true">
+      <defs>
+        <clipPath id="globeClip"><circle cx="150" cy="150" r="104"/></clipPath>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#cfeeff" stop-opacity=".35"/></linearGradient>
+      </defs>
+      <rect x="42" y="408" width="216" height="26" rx="13" fill="#B22A3C"/>
+      <circle cx="150" cy="150" r="112" fill="url(#glass)" stroke="#2B1B3D" stroke-width="5"/>
+      <g clip-path="url(#globeClip)"><g id="balls"></g></g>
+      <path d="M92 86a82 82 0 0 1 40-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+      <path d="M72 118a84 84 0 0 1 8-18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+      <rect x="112" y="24" width="76" height="26" rx="13" fill="#FFC93C" stroke="#2B1B3D" stroke-width="5"/>
+      <circle cx="150" cy="22" r="11" fill="#FF6FB5" stroke="#2B1B3D" stroke-width="5"/>
+      <rect x="64" y="244" width="172" height="30" rx="15" fill="#FFC93C" stroke="#2B1B3D" stroke-width="5"/>
+      <rect x="48" y="266" width="204" height="150" rx="34" fill="#FF4D5E" stroke="#2B1B3D" stroke-width="5"/>
+      <path d="M64 290q0-12 12-12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <circle cx="150" cy="322" r="40" fill="#FFF1D6" stroke="#2B1B3D" stroke-width="5"/>
+      <g id="knob">
+        <rect x="108" y="313" width="84" height="18" rx="9" fill="#4D9DE0" stroke="#2B1B3D" stroke-width="5"/>
+        <circle cx="150" cy="322" r="9" fill="#FFC93C" stroke="#2B1B3D" stroke-width="4"/>
+      </g>
+      <rect id="chute" x="108" y="368" width="84" height="38" rx="16" fill="#2B1B3D"/>
+      <rect x="116" y="374" width="68" height="10" rx="5" fill="#fff" opacity=".18"/>
+      <g id="hint-arrow"><path d="M150 252l-8-9h16z" fill="#2B1B3D"/></g>
+    </svg>
+  </button>
+  <button id="go">¡Sacar una bola!</button>
+</main>
+
+<style>
+footer{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;opacity:.75;margin-top:8px}
+#reset{background:none;border:0;text-decoration:underline;padding:4px;font-size:14px}
+</style>
+<footer><span id="left"></span><button id="reset">Reiniciar</button></footer>
+
+<style>
+#stage{position:fixed;inset:0;display:none;place-items:center;padding:20px;z-index:10;overflow:hidden}
+#stage.on{display:grid}
+#veil{position:absolute;inset:0;background:rgba(43,27,61,.62);opacity:0}
+.ball{position:absolute;left:0;top:0;width:160px;height:160px;will-change:transform;cursor:pointer}
+.ball .h{position:absolute;left:0;width:160px;height:80px;background:var(--c);border:5px solid var(--ink)}
+.ball .t{top:0;border-radius:80px 80px 0 0;border-bottom:0}
+.ball .b{bottom:0;border-radius:0 0 80px 80px;border-top:0;background:color-mix(in srgb,var(--c) 82%,#000)}
+.ball .t::after{content:"";position:absolute;left:24px;top:18px;width:34px;height:18px;border-radius:50%;background:#fff;opacity:.55;transform:rotate(-30deg)}
+.ball .tap{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(43,27,61,.35);pointer-events:none}
+.ball.ready .tap{animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.tapmsg{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-size:20px;font-weight:600;opacity:0}
+#card{position:relative;width:min(92vw,440px);max-height:86dvh;overflow:auto;background:#fff;border:5px solid var(--ink);border-radius:30px;padding:0 0 22px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.25);opacity:0;display:none;-webkit-user-select:text;user-select:text}
+#card .bar{background:var(--c);height:46px;border-bottom:5px solid var(--ink);display:grid;place-items:center;font-weight:700;letter-spacing:1.5px;font-size:14px;color:#fff;text-shadow:0 2px 0 rgba(43,27,61,.3);margin-bottom:20px}
+#q{margin:0 22px;font-size:clamp(24px,6.4vw,32px);line-height:1.2;font-weight:600;text-wrap:balance}
+#hint{margin:16px 24px 0;font-size:16px;line-height:1.35;font-weight:500;opacity:.72}
+.btns{display:flex;gap:10px;justify-content:center;margin:22px 18px 0;flex-wrap:wrap}
+.btns button{border:4px solid var(--ink);border-radius:999px;padding:11px 22px;font-size:18px;font-weight:700;background:var(--yellow);box-shadow:0 5px 0 var(--ink)}
+.btns button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btns .sec{background:#fff}
+.conf{position:absolute;left:0;top:0;width:12px;height:18px;border-radius:3px;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+#toast.on{opacity:1}
+</style>
+<div id="stage" aria-live="polite">
+  <div id="veil"></div>
+  <article id="card">
+    <div class="bar">LEE EN VOZ ALTA</div>
+    <p id="q"></p>
+    <p id="hint">Cuéntanos cuándo te pasó, dónde estabas y por qué fue tan importante para ti.</p>
+    <div class="btns"><button id="again">Otra bola</button><button id="close" class="sec">Cerrar</button></div>
+  </article>
+</div>
+<div id="toast"></div>
+
+<script>
+const QUESTIONS = [
+"¿Cuál ha sido la borrachera que peor has gestionado?",
+"¿Qué tres cosas meterías en una cápsula del tiempo para que pasasen a la historia?",
+"Si pudieras comer con cualquier persona, viva o muerta, ¿a quién elegirías?",
+"¿Qué tres cosas hay en tu lista de «hacer antes de morir»?",
+"Si fueras un asesino en serie, ¿cuál sería tu modus operandi?",
+"¿Qué opinión impopular mantendrás y defenderás hasta el último de tus días?",
+"¿Quién de aquí sería el que más tiempo sobreviviría a un apocalipsis?",
+"¿Qué famoso o famosa te avergüenza admitir que te gusta?",
+"¿Alguna vez te has acostado con el ex o la ex de algún amigo/a?",
+"¿Alguna vez te has liado con alguien que no deberías?",
+"¿Cuál ha sido tu primera cita más bochornosa?",
+"Si pudieras conocer una métrica exacta de un dato de tu vida, ¿cuál sería?",
+"¿Cuál ha sido la peor decisión que tomaste? Ese día que pudiendo haber elegido A, elegiste B.",
+"¿Has tenido alguna vez una relación basada únicamente en el interés físico?",
+"Si pudierais elegir un superpoder, ¿cuál sería?",
+"¿Cuál es el mayor «no debería haber hecho eso» de tu vida?",
+"¿Qué costumbre de otra época recuperarías?",
+"¿Cuál ha sido tu peor experiencia en un viaje?",
+"Un rasgo que no soportes en los demás.",
+"¿Qué es lo más raro que tienes en el armario?",
+"¿Cuál es la superstición más extraña en la que crees en secreto?",
+"¿Cuál es el dato más estúpido que conoces?",
+"¿Qué es lo más arriesgado que has hecho?",
+"¿Cuál es la mayor estupidez que has hecho por impresionar a alguien?",
+"¿Qué es lo peor que has hecho en el trabajo sin que se enterase tu jefe/jefa?",
+"Si pudieras revivir un solo día, ¿cuál sería?",
+"¿Qué momento de tu vida repetirías sin pensarlo?",
+"¿Qué es lo más absurdo que has robado?",
+"¿Qué es lo peor que has hecho para salir de un apuro?",
+"¿Has tenido alguna vez una relación basada únicamente en el interés intelectual?",
+"¿Cuál es tu mayor momento de «tierra, trágame»?",
+"¿Cuál ha sido tu peor experiencia en la cama?",
+"¿Cuál es la mayor guarrada que has hecho y nunca has confesado?",
+"¿Has fingido alguna vez un orgasmo? ¿Por qué?",
+"¿Cuál es la mayor mentira que has contado para ligar?",
+"¿Has mantenido alguna vez a alguien en la recámara por si acaso?",
+"¿Cuál es el sitio más inoportuno en el que te han pillado haciendo algo comprometido?",
+"¿Has tenido alguna vez un lío con alguien cuyo nombre no recordabas al día siguiente?",
+"¿Has tenido alguna vez un lío con dos personas que se conocían entre sí?",
+"¿Has perdido alguna vez algo importante durante una noche de juerga? ¿Qué pasó?",
+"¿Alguna vez te has arrepentido de acostarte con alguien nada más terminar?",
+"¿Cuál es la mayor guarrada que has hecho en una casa ajena?",
+"¿Cuál es la excusa más patética que has puesto para no tener sexo?",
+"¿Qué es lo más atrevido que has hecho en un lugar público?",
+"¿Qué es lo más ridículo que has hecho por celos?",
+"¿Cuál es el mayor ridículo que has hecho estando borracho/a?",
+"¿Cuál es la mayor locura que has hecho para conseguir una noche de sexo?",
+"Si tuvieras que intercambiar tu vida con alguien de esta mesa durante una semana, ¿a quién elegirías?",
+"¿Qué es lo más absurdo que has hecho para ahorrarte unos euros?",
+"Si tuvieras que elegir a alguien de esta mesa para que negociara tu sueldo, ¿a quién no dejarías acercarse ni al teléfono?",
+"Si tuvieras que dejar tu móvil desbloqueado encima de la mesa durante diez minutos, ¿qué aplicación te daría más miedo que abrieran?",
+"¿Cuál es la mayor tontería que has hecho por seguirle la corriente a alguien y no atreverte a decir que no?",
+"Si mañana se publicara un documental sobre una sola noche de tu vida, ¿qué noche rezarías para que no eligieran?",
+"¿Cuál es la situación más absurda en la que has acabado metido por no saber cómo marcharte a tiempo?",
+"¿Qué momento de tu vida te gustaría poder ver repetido a cámara lenta para entender en qué demonios estabas pensando?",
+"Si tus amigos tuvieran que escribir las instrucciones de uso para tratar contigo, ¿qué advertencia pondrían en letras mayúsculas?",
+"¿En qué momento de tu vida has tenido más claro que estabas haciendo el ridículo, pero ya era demasiado tarde para parar?",
+"Si tus amigos pudieran imponer una única norma de comportamiento para cuando sales con ellos, ¿qué crees que prohibirían?",
+"Si tuvieras que enseñar una sola foto de tu galería al grupo, ¿cuál rezarías para que nadie eligiera?",
+"Si mañana te detuvieran y tus amigos tuvieran que adivinar el motivo, ¿qué dirían?",
+"¿Qué es lo más absurdo que has hecho por orgullo y que te ha salido carísimo?",
+"Si pudieras ver una escena de tu vida desde la perspectiva de otra persona que estaba presente, ¿qué momento elegirías?",
+"Si pudieras escuchar los comentarios de tus amigos durante los cinco minutos posteriores a marcharte de una quedada, ¿después de qué quedada te interesaría más?",
+"¿Qué plan aparentemente inocente ha acabado convirtiéndose en una de las peores ideas que has tenido?",
+"Te quedan 48 horas. ¿Qué cosa que no has hecho harías?",
+"¿Cuál ha sido tu mayor «momento impostor», haciendo como que entendías de algo cuando realmente no tenías ni idea?",
+"¿Cuál es tu TOC o manía más extraña que te daría vergüenza confesar?",
+"¿Por qué tontería absurda dejaste de hablar a alguien durante meses?"
+];
+const COLORS = ["#FFC93C","#2EC4B6","#FF6FB5","#4D9DE0","#FF8A3D","#8E6CEF","#FF4D5E"];
+const KEY = "bolas-sorpresa-bag-v1";
+const $ = id => document.getElementById(id);
+const REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const T = ms => REDUCED ? 1 : ms;
+const wait = ms => new Promise(r => setTimeout(r, T(ms)));
+const run = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o, duration: T(o.duration) }).finished;
+
+/* ---- bolsa sin repetidos ---- */
+let bag = [];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function refill(){ bag = shuffle(QUESTIONS.map((_, i) => i)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(bag)); }catch(e){} window.claude?.hot?.snapshot?.(() => ({ bag })); }
+function load(d){
+  let b = d && d.bag;
+  if(!b){ try{ b = JSON.parse(localStorage.getItem(KEY)); }catch(e){} }
+  bag = Array.isArray(b) && b.every(n => Number.isInteger(n) && n >= 0 && n < QUESTIONS.length) && b.length ? b : (refill(), bag);
+  updateLeft();
+}
+function updateLeft(){ $("left").textContent = "Quedan " + bag.length + " de " + QUESTIONS.length + " bolas"; }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"), 2600); }
+
+/* ---- bolas dentro del globo ---- */
+(function fillGlobe(){
+  const g = $("balls"), pts = [], R = 104, r = 21;
+  for(let i=0;i<30;i++) pts.push({ a:Math.random()*6.283, d:Math.sqrt(Math.random())*(R-r), });
+  let P = pts.map(p => ({ x:150+Math.cos(p.a)*p.d, y:150+Math.sin(p.a)*p.d*0.9+8 }));
+  for(let it=0; it<60; it++){
+    for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++){
+      const dx=P[j].x-P[i].x, dy=P[j].y-P[i].y, d=Math.hypot(dx,dy)||1, m=2*r-2;
+      if(d<m){ const k=(m-d)/2/d; P[i].x-=dx*k; P[i].y-=dy*k; P[j].x+=dx*k; P[j].y+=dy*k; }
+    }
+    P.forEach(p => { const dx=p.x-150, dy=p.y-150, d=Math.hypot(dx,dy), mx=R-r+2; if(d>mx){ p.x=150+dx/d*mx; p.y=150+dy/d*mx; } });
+  }
+  P.forEach((p, i) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx", p.x.toFixed(1)); c.setAttribute("cy", p.y.toFixed(1)); c.setAttribute("r", r);
+    c.setAttribute("fill", COLORS[i % COLORS.length]); c.setAttribute("stroke", "#2B1B3D"); c.setAttribute("stroke-width", 3);
+    g.appendChild(c);
+  });
+})();
+
+/* ---- secuencia principal ---- */
+let busy = false, ballEl = null;
+function confetti(cx, cy){
+  const stage = $("stage");
+  for(let i=0;i<28;i++){
+    const c = document.createElement("i"); c.className = "conf";
+    c.style.background = COLORS[i % COLORS.length]; c.style.left = cx + "px"; c.style.top = cy + "px";
+    stage.appendChild(c);
+    const ang = Math.random()*6.283, dist = 110 + Math.random()*170;
+    run(c, [
+      { transform: "translate(0,0) rotate(0)", opacity: 1 },
+      { transform: `translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-40}px) rotate(${Math.random()*720-360}deg)`, opacity: 1, offset: .6 },
+      { transform: `translate(${Math.cos(ang)*dist*1.05}px,${Math.sin(ang)*dist+120}px) rotate(${Math.random()*720}deg)`, opacity: 0 }
+    ], { duration: 1100 + Math.random()*500, easing: "cubic-bezier(.2,.7,.4,1)" }).then(() => c.remove());
+  }
+}
+
+async function draw(){
+  if(busy) return; busy = true;
+  $("go").disabled = true; $("machine").disabled = true;
+  if(!bag.length){ refill(); toast("¡Se acabaron! Volvemos a llenar la máquina"); }
+  const idx = bag.pop(); save(); updateLeft();
+  const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+
+  /* 1. gira la manivela */
+  $("machine").classList.add("spin");
+  await run($("knob"), [{ transform: "rotate(0)" }, { transform: "rotate(720deg)" }], { duration: 1100, easing: "ease-in-out" });
+  $("machine").classList.remove("spin");
+
+  /* 2. la bola sale por la trampilla */
+  const stage = $("stage"); stage.classList.add("on");
+  const cr = $("chute").getBoundingClientRect();
+  const sx = cr.left + cr.width/2, sy = cr.top + cr.height/2 - 4;
+  const vw = innerWidth, vh = innerHeight;
+  ballEl = document.createElement("div"); ballEl.className = "ball"; ballEl.style.setProperty("--c", color);
+  ballEl.innerHTML = '<i class="h t"></i><i class="h b"></i><span class="tap">?</span>';
+  stage.appendChild(ballEl);
+  const s0 = 0.3, big = Math.min(1.25, (vw - 60) / 160);
+  const at = (x, y, s, r = 0) => `translate(${x-80}px,${y-80}px) scale(${s}) rotate(${r}deg)`;
+  await run(ballEl, [
+    { transform: at(sx, sy - 30, s0), opacity: 0 },
+    { transform: at(sx, sy + 6, s0), opacity: 1, offset: .25 },
+    { transform: at(sx, sy + 34, s0, 40), offset: .6 },
+    { transform: at(sx, sy + 22, s0, 60), offset: .8 },
+    { transform: at(sx, sy + 34, s0, 90) }
+  ], { duration: 650, easing: "ease-in" });
+  await wait(150);
+
+  /* 3. vuela al centro y crece */
+  run($("veil"), [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+  const cx = vw/2, cy = vh/2 - 30;
+  await run(ballEl, [
+    { transform: at(sx, sy + 34, s0, 90) },
+    { transform: at(sx, sy - 60, s0 * 1.3, 200), offset: .35 },
+    { transform: at(cx, cy, big, 360) }
+  ], { duration: 750, easing: "cubic-bezier(.3,.9,.3,1)" });
+
+  /* 4. espera el toque */
+  ballEl.classList.add("ready");
+  const msg = document.createElement("div"); msg.className = "tapmsg"; msg.textContent = "¡Toca la bola para abrirla!";
+  stage.appendChild(msg); run(msg, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  await new Promise(res => ballEl.addEventListener("click", res, { once: true }));
+  msg.remove(); ballEl.classList.remove("ready"); ballEl.querySelector(".tap").remove();
+
+  /* 5. se abre y aparece la pregunta */
+  const card = $("card"); card.style.setProperty("--c", color);
+  $("q").textContent = QUESTIONS[idx];
+  confetti(cx, cy);
+  const top = ballEl.querySelector(".t"), bot = ballEl.querySelector(".b");
+  run(top, [{ transform: "translateY(0) rotate(0)", opacity: 1 }, { transform: "translateY(-90px) rotate(-28deg)", opacity: 0 }], { duration: 450, easing: "ease-out" });
+  run(bot, [{ transform: "translateY(0) rotate(0)", opacity: 1 }, { transform: "translateY(90px) rotate(22deg)", opacity: 0 }], { duration: 450, easing: "ease-out" });
+  card.style.display = "block"; card.scrollTop = 0;
+  await run(card, [{ opacity: 0, transform: "scale(.4) rotate(-6deg)" }, { opacity: 1, transform: "scale(1.04) rotate(1deg)", offset: .7 }, { opacity: 1, transform: "scale(1) rotate(0)" }], { duration: 520, easing: "ease-out" });
+  ballEl.remove(); ballEl = null;
+  $("again").disabled = false;
+}
+
+async function closeCard(then){
+  const card = $("card");
+  await Promise.all([ run(card, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.85)" }], { duration: 220 }), run($("veil"), [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }) ]);
+  card.style.display = "none"; card.getAnimations().forEach(a => a.cancel());
+  $("veil").getAnimations().forEach(a => a.cancel());
+  $("stage").classList.remove("on");
+  $("go").disabled = false; $("machine").disabled = false; busy = false;
+  if(then) draw();
+}
+
+$("go").addEventListener("click", draw);
+$("machine").addEventListener("click", draw);
+$("again").addEventListener("click", () => { $("again").disabled = true; closeCard(true); });
+$("close").addEventListener("click", () => closeCard(false));
+$("reset").addEventListener("click", () => { if(busy) return; refill(); save(); updateLeft(); toast("Máquina rellenada con todas las bolas"); });
+
+if(window.claude?.hot?.ready) window.claude.hot.ready(load); else load({});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){ try{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){} }
+</script>
+</body>
+</html>
