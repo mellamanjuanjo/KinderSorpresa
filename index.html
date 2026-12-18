@@ -122,7 +122,7 @@ footer{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;o
   <article id="card">
     <div class="bar">LEE EN VOZ ALTA</div>
     <p id="q"></p>
-    <p id="hint">Cuéntanos cuándo te pasó, dónde estabas y por qué fue tan importante para ti.</p>
+    <p id="hint">Cuéntanos todos los detalles que se te pasen por la cabeza para contextualizar tu respuesta (por qué, dónde, cuándo, con quién…)</p>
     <div class="btns"><button id="again">Otra bola</button><button id="close" class="sec">Cerrar</button></div>
   </article>
 </div>
@@ -131,76 +131,85 @@ footer{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;o
 <script>
 const QUESTIONS = [
 "¿Cuál ha sido la borrachera que peor has gestionado?",
-"¿Qué tres cosas meterías en una cápsula del tiempo para que pasasen a la historia?",
-"Si pudieras comer con cualquier persona, viva o muerta, ¿a quién elegirías?",
-"¿Qué tres cosas hay en tu lista de «hacer antes de morir»?",
-"Si fueras un asesino en serie, ¿cuál sería tu modus operandi?",
-"¿Qué opinión impopular mantendrás y defenderás hasta el último de tus días?",
-"¿Quién de aquí sería el que más tiempo sobreviviría a un apocalipsis?",
-"¿Qué famoso o famosa te avergüenza admitir que te gusta?",
-"¿Alguna vez te has acostado con el ex o la ex de algún amigo/a?",
-"¿Alguna vez te has liado con alguien que no deberías?",
 "¿Cuál ha sido tu primera cita más bochornosa?",
-"Si pudieras conocer una métrica exacta de un dato de tu vida, ¿cuál sería?",
-"¿Cuál ha sido la peor decisión que tomaste? Ese día que pudiendo haber elegido A, elegiste B.",
-"¿Has tenido alguna vez una relación basada únicamente en el interés físico?",
-"Si pudierais elegir un superpoder, ¿cuál sería?",
-"¿Cuál es el mayor «no debería haber hecho eso» de tu vida?",
 "¿Qué costumbre de otra época recuperarías?",
-"¿Cuál ha sido tu peor experiencia en un viaje?",
-"Un rasgo que no soportes en los demás.",
-"¿Qué es lo más raro que tienes en el armario?",
-"¿Cuál es la superstición más extraña en la que crees en secreto?",
-"¿Cuál es el dato más estúpido que conoces?",
-"¿Qué es lo más arriesgado que has hecho?",
-"¿Cuál es la mayor estupidez que has hecho por impresionar a alguien?",
-"¿Qué es lo peor que has hecho en el trabajo sin que se enterase tu jefe/jefa?",
-"Si pudieras revivir un solo día, ¿cuál sería?",
 "¿Qué momento de tu vida repetirías sin pensarlo?",
+"¿Qué tres cosas meterías en una cápsula del tiempo para que pasasen a la historia?",
+"¿Quién de aquí sería el que más tiempo sobreviviría a un apocalipsis?",
+"¿Quién de aquí sería el que menos tiempo sobreviviría a un apocalipsis?",
+"¿Qué es lo más arriesgado que has hecho?",
+"Si pudieras conocer una métrica exacta de un dato de tu vida, ¿cuál sería?",
+"¿Cuál ha sido tu peor experiencia en un viaje?",
 "¿Qué es lo más absurdo que has robado?",
-"¿Qué es lo peor que has hecho para salir de un apuro?",
-"¿Has tenido alguna vez una relación basada únicamente en el interés intelectual?",
-"¿Cuál es tu mayor momento de «tierra, trágame»?",
-"¿Cuál ha sido tu peor experiencia en la cama?",
-"¿Cuál es la mayor guarrada que has hecho y nunca has confesado?",
-"¿Has fingido alguna vez un orgasmo? ¿Por qué?",
+"¿Qué famoso o famosa te avergüenza admitir que te gusta?",
 "¿Cuál es la mayor mentira que has contado para ligar?",
-"¿Has mantenido alguna vez a alguien en la recámara por si acaso?",
-"¿Cuál es el sitio más inoportuno en el que te han pillado haciendo algo comprometido?",
-"¿Has tenido alguna vez un lío con alguien cuyo nombre no recordabas al día siguiente?",
-"¿Has tenido alguna vez un lío con dos personas que se conocían entre sí?",
-"¿Has perdido alguna vez algo importante durante una noche de juerga? ¿Qué pasó?",
-"¿Alguna vez te has arrepentido de acostarte con alguien nada más terminar?",
-"¿Cuál es la mayor guarrada que has hecho en una casa ajena?",
-"¿Cuál es la excusa más patética que has puesto para no tener sexo?",
-"¿Qué es lo más atrevido que has hecho en un lugar público?",
 "¿Qué es lo más ridículo que has hecho por celos?",
-"¿Cuál es el mayor ridículo que has hecho estando borracho/a?",
-"¿Cuál es la mayor locura que has hecho para conseguir una noche de sexo?",
-"Si tuvieras que intercambiar tu vida con alguien de esta mesa durante una semana, ¿a quién elegirías?",
-"¿Qué es lo más absurdo que has hecho para ahorrarte unos euros?",
-"Si tuvieras que elegir a alguien de esta mesa para que negociara tu sueldo, ¿a quién no dejarías acercarse ni al teléfono?",
-"Si tuvieras que dejar tu móvil desbloqueado encima de la mesa durante diez minutos, ¿qué aplicación te daría más miedo que abrieran?",
-"¿Cuál es la mayor tontería que has hecho por seguirle la corriente a alguien y no atreverte a decir que no?",
-"Si mañana se publicara un documental sobre una sola noche de tu vida, ¿qué noche rezarías para que no eligieran?",
-"¿Cuál es la situación más absurda en la que has acabado metido por no saber cómo marcharte a tiempo?",
-"¿Qué momento de tu vida te gustaría poder ver repetido a cámara lenta para entender en qué demonios estabas pensando?",
-"Si tus amigos tuvieran que escribir las instrucciones de uso para tratar contigo, ¿qué advertencia pondrían en letras mayúsculas?",
-"¿En qué momento de tu vida has tenido más claro que estabas haciendo el ridículo, pero ya era demasiado tarde para parar?",
-"Si tus amigos pudieran imponer una única norma de comportamiento para cuando sales con ellos, ¿qué crees que prohibirían?",
-"Si tuvieras que enseñar una sola foto de tu galería al grupo, ¿cuál rezarías para que nadie eligiera?",
-"Si mañana te detuvieran y tus amigos tuvieran que adivinar el motivo, ¿qué dirían?",
+"¿Has mantenido alguna vez a alguien en la recámara “por si acaso”?",
+"Si pudieras comer con cualquier persona, viva o muerta, ¿a quién elegirías?",
+"¿Cuál ha sido la peor decisión que tomaste? Ese día que pudiendo haber elegido A, elegiste B.",
+"Un rasgo que no soportes en los demás.",
+"¿Qué es lo peor que has hecho para salir de un apuro?",
+"¿Qué tres cosas hay en tu lista de «hacer antes de morir»?",
+"¿Qué es lo más raro que tienes en el armario?",
+"Si pudieras elegir un superpoder, ¿cuál sería?",
+"¿Has tenido alguna vez una relación basada únicamente en el interés intelectual?",
+"Si fueras un asesino en serie, ¿cuál sería tu modus operandi?",
+"Si mañana te detuvieran y tus amigos tuvieran que adivinar el motivo, ¿cuál crees que pensarían?",
+"Si tuvieras que dejar el móvil desbloqueado encima de la mesa durante cinco minutos, ¿qué aplicación te daría más miedo que alguien abriera?",
 "¿Qué es lo más absurdo que has hecho por orgullo y que te ha salido carísimo?",
+"¿Cuál es la mayor tontería que has hecho por seguirle la corriente a alguien y no atreverte a decir que “no”?",
 "Si pudieras ver una escena de tu vida desde la perspectiva de otra persona que estaba presente, ¿qué momento elegirías?",
-"Si pudieras escuchar los comentarios de tus amigos durante los cinco minutos posteriores a marcharte de una quedada, ¿después de qué quedada te interesaría más?",
-"¿Qué plan aparentemente inocente ha acabado convirtiéndose en una de las peores ideas que has tenido?",
+"Si mañana se publicase un documental sobre una sola noche de tu vida, ¿qué noche rezarías para que no eligieran?",
+"Si tus amigos pudieran imponer una única norma de comportamiento para cuando sales con ellos, ¿qué crees que te prohibirían?",
+"¿Cuál es la situación más absurda en la que has acabado metido por no saber cómo marcharte a tiempo?",
+"¿En qué momento de tu vida has tenido más claro que estabas haciendo el ridículo, pero ya era demasiado tarde para parar?",
+"¿Qué momento de tu vida te gustaría ver repetido a cámara lenta para entender en qué demonios estabas pensando?",
+"¿Cuál es la superstición más extraña en la que crees en secreto?",
+"¿Qué opinión impopular mantendrás/defenderás hasta el último de tus días?",
+"¿Qué es lo que más temes en la vida?",
+"Si pudieras revivir un solo día, ¿cuál sería?",
+"¿Qué es lo más raro que creías de niño?",
+"¿Cuál es el dato más estúpido que conoces?",
+"¿Alguna vez te has acostado con el ex o la ex de algún amigo/a?",
+"¿Qué es lo peor que has hecho en el trabajo sin que se enterase tu jefe?",
+"¿Cuál ha sido tu peor experiencia en la cama?",
+"¿Cuál es tu mayor momento de «tierra, trágame»?",
+"¿Cuál es el sitio más inoportuno en el que te han pillado haciendo algo comprometido?",
+"¿Cuál es la mayor guarrada que has hecho en una casa ajena?",
+"¿Cuál es el mayor ridículo que has hecho estando de borrachera?",
+"¿Cuál es el mayor «no debería haber hecho eso» de tu vida?",
+"¿Has tenido alguna vez un lío con alguien cuyo nombre no recordabas al día siguiente?",
+"¿Alguna vez te has arrepentido de acostarte con alguien nada más terminar?",
+"¿Has tenido alguna vez un lío paralelo con dos personas que se conocían entre sí?",
+"¿Has tenido alguna vez una relación basada únicamente en el interés físico?",
+"¿Cuál es la mayor locura que has hecho por conseguir una noche de sexo?",
+"¿Has perdido alguna vez algo importante durante una noche de juerga? ¿Qué pasó?",
+"Si tuvieras que intercambiar tu vida con alguien de esta mesa durante una semana… ¿A quién elegirías?",
+"¿Qué es lo más absurdo que has hecho por ahorrarte unos euros?",
+"¿Alguna vez has tenido un sueño/pensamiento erótico con alguno de los presentes?",
+"¿Cuál es la mayor guarrada que has hecho y nunca has confesado?",
+"¿Cuál es la excusa más patética que has hecho para no tener sexo?",
+"¿Has fingido alguna vez un orgasmo? ¿Por qué?",
+"¿Qué es lo más atrevido que has hecho en un lugar público?",
+"De los presentes, ¿quién crees que está más podrido de dinero?",
+"¿Alguna vez te has liado con alguien que no deberías?",
+"¿Cuál es la mayor estupidez que has hecho por impresionar a alguien?",
+"Si tuvieras que enseñar al azar una sola foto de tu galería del móvil, ¿cuál rezarías para que no saliese?",
+"Si tuvieras que elegir a alguien de este grupo para que negociara tu sueldo, ¿a quién no dejarías acercarse ni al teléfono?",
+"Si pudieras escuchar los comentarios de tus amigos durante los cinco minutos posteriores a marcharte, ¿después de qué quedada te interesaría más?",
+"Si tus amigos tuvieran que escribir las instrucciones de uso para tratar contigo, ¿qué advertencia pondrían con letras mayúsculas?",
+"¿Qué plan, aparentemente inocente, ha terminado convirtiéndose en una de las peores ideas que has tenido?",
 "Te quedan 48 horas. ¿Qué cosa que no has hecho harías?",
-"¿Cuál ha sido tu mayor «momento impostor», haciendo como que entendías de algo cuando realmente no tenías ni idea?",
-"¿Cuál es tu TOC o manía más extraña que te daría vergüenza confesar?",
-"¿Por qué tontería absurda dejaste de hablar a alguien durante meses?"
+"¿Cuál es tu TOC o manía más extraña que te da vergüenza confesar?",
+"¿Por qué tontería absurda dejaste de hablar a alguien durante meses?",
+"¿Cuál ha sido tu mayor “momento impostor”, haciendo como que entendías de algo cuando realmente no tenías ni idea?",
+"¿Saldrías con dos personas a la vez si te aseguran que nunca te van a pillar?",
+"¿Cuál ha sido la señal más evidente de que te estaban tirando los tejos y que tú ignoraste por completo?",
+"¿Has mandado alguna vez un mensaje comprometedor a la persona equivocada? ¿Qué ponía?",
+"¿Qué manía doméstica tuya haría que un compañero de piso pidiera el desahucio?"
 ];
 const COLORS = ["#FFC93C","#2EC4B6","#FF6FB5","#4D9DE0","#FF8A3D","#8E6CEF","#FF4D5E"];
-const KEY = "bolas-sorpresa-bag-v1";
+const KEY = "bolas-sorpresa-bag-v2";
 const $ = id => document.getElementById(id);
 const REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const T = ms => REDUCED ? 1 : ms;
@@ -211,11 +220,12 @@ const run = (el, kf, o) => el.animate(kf, { fill: "forwards", ...o, duration: T(
 let bag = [];
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function refill(){ bag = shuffle(QUESTIONS.map((_, i) => i)); }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(bag)); }catch(e){} window.claude?.hot?.snapshot?.(() => ({ bag })); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ n: QUESTIONS.length, bag })); }catch(e){} window.claude?.hot?.snapshot?.(() => ({ n: QUESTIONS.length, bag })); }
 function load(d){
-  let b = d && d.bag;
-  if(!b){ try{ b = JSON.parse(localStorage.getItem(KEY)); }catch(e){} }
-  bag = Array.isArray(b) && b.every(n => Number.isInteger(n) && n >= 0 && n < QUESTIONS.length) && b.length ? b : (refill(), bag);
+  let s = d && d.bag ? d : null;
+  if(!s){ try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){} }
+  const b = s && s.n === QUESTIONS.length && s.bag;
+  if(Array.isArray(b) && b.length && b.every(n => Number.isInteger(n) && n >= 0 && n < QUESTIONS.length)) bag = b; else refill();
   updateLeft();
 }
 function updateLeft(){ $("left").textContent = "Quedan " + bag.length + " de " + QUESTIONS.length + " bolas"; }
@@ -298,14 +308,8 @@ async function draw(){
     { transform: at(cx, cy, big, 360) }
   ], { duration: 750, easing: "cubic-bezier(.3,.9,.3,1)" });
 
-  /* 4. espera el toque */
-  ballEl.classList.add("ready");
-  const msg = document.createElement("div"); msg.className = "tapmsg"; msg.textContent = "¡Toca la bola para abrirla!";
-  stage.appendChild(msg); run(msg, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-  await new Promise(res => ballEl.addEventListener("click", res, { once: true }));
-  msg.remove(); ballEl.classList.remove("ready"); ballEl.querySelector(".tap").remove();
-
-  /* 5. se abre y aparece la pregunta */
+  /* 4. se abre sola y aparece la pregunta */
+  ballEl.querySelector('.tap').remove();
   const card = $("card"); card.style.setProperty("--c", color);
   $("q").textContent = QUESTIONS[idx];
   confetti(cx, cy);
